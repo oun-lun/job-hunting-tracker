@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>일본 취업 지원현황 트래커</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 40px auto; background: #f7f7fb; }
+        h1 { color: #2f3b52; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+        th { background: #2f3b52; color: white; }
+        .status { padding: 3px 8px; border-radius: 10px; font-size: 12px; color: white; }
+        .status-서류 { background: #8e9aaf; }
+        .status-1차면접 { background: #f0a500; }
+        .status-2차면접 { background: #e07a5f; }
+        .status-합격 { background: #2a9d8f; }
+        .status-불합격 { background: #999; }
+        a.button, button { display: inline-block; padding: 4px 10px; margin-right: 4px; text-decoration: none;
+            border-radius: 4px; border: none; font-size: 13px; cursor: pointer; }
+        .add-btn { background: #2a9d8f; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; }
+        .edit-btn { background: #457b9d; color: white; }
+        .delete-btn { background: #e63946; color: white; }
+        .empty { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>📋 일본 취업 지원현황 트래커</h1>
+    <p><a class="add-btn" href="{{ url_for('add') }}">+ 새 지원 추가</a></p>
+
+    {% if applications|length == 0 %}
+        <div class="empty">아직 등록된 지원 내역이 없어요. 위 버튼으로 추가해보세요.</div>
+    {% else %}
+    <table>
+        <tr>
+            <th>기업명</th><th>직무</th><th>지원일</th><th>마감일</th><th>상태</th><th>메모</th><th></th>
+        </tr>
+        {% for a in applications %}
+        <tr>
+            <td>{{ a['company_name'] }}</td>
+            <td>{{ a['position'] }}</td>
+            <td>{{ a['applied_date'] }}</td>
+            <td>{{ a['deadline'] }}</td>
+            <td><span class="status status-{{ a['status'] }}">{{ a['status'] }}</span></td>
+            <td>{{ a['memo'] }}</td>
+            <td>
+                <a class="button edit-btn" href="{{ url_for('edit', id=a['id']) }}">수정</a>
+                <form action="{{ url_for('delete', id=a['id']) }}" method="post" style="display:inline;">
+                    <button class="delete-btn" onclick="return confirm('정말 삭제할까요?')">삭제</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>

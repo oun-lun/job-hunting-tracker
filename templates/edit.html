@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>지원 정보 수정</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+        label { display: block; margin-top: 12px; font-size: 14px; color: #333; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 20px; background: #457b9d; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { display: inline-block; margin-top: 12px; color: #457b9d; }
+    </style>
+</head>
+<body>
+    <h2>✏️ 지원 정보 수정</h2>
+    <form method="post">
+        <label>기업명</label>
+        <input type="text" name="company_name" value="{{ application['company_name'] }}" required>
+
+        <label>직무</label>
+        <input type="text" name="position" value="{{ application['position'] }}">
+
+        <label>지원일</label>
+        <input type="date" name="applied_date" value="{{ application['applied_date'] }}">
+
+        <label>마감일</label>
+        <input type="date" name="deadline" value="{{ application['deadline'] }}">
+
+        <label>전형 상태</label>
+        <select name="status">
+            {% for s in ['서류', '1차면접', '2차면접', '합격', '불합격'] %}
+            <option value="{{ s }}" {% if application['status'] == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <label>메모</label>
+        <textarea name="memo" rows="3">{{ application['memo'] }}</textarea>
+
+        <button type="submit">수정 완료</button>
+    </form>
+    <a href="{{ url_for('index') }}">← 목록으로 돌아가기</a>
+</body>
+</html>
