@@ -19,12 +19,10 @@ more efficiently and to practice full-stack development with Flask.
 - (In progress) Edit and delete existing applications
 
 ## How to Run
-\`\`\`bash
-git clone https://github.com/oun-lun/job-hunting-tracker.git
-cd job-hunting-tracker
-pip install -r requirements.txt
-python App.py
-\`\`\`
+- git clone https://github.com/oun-lun/job-hunting-tracker.git
+- cd job-hunting-tracker
+- pip install -r requirements.txt
+- python App.py
 Then open `http://127.0.0.1:5000` in your browser.
 
 ## What I Learned
